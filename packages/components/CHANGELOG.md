@@ -1,5 +1,17 @@
 # @sepale/components
 
+## 0.5.0
+
+### Minor Changes
+
+- 7860e29: DataHandler: `update` may return the row as stored, which then replaces the one on the page, so what the server computes from a change (a total, a date, a related field) shows without fetching the page again. Its type is now `PromiseLike<Model | void>`: a function returning something else than a row no longer type-checks.
+
+### Patch Changes
+
+- Updated dependencies [7860e29]
+- Updated dependencies [7860e29]
+  - @sepale/style@0.5.0
+
 ## 0.4.0
 
 ### Minor Changes
