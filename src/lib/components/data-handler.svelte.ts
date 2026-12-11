@@ -131,7 +131,12 @@ export type GetParams<FV> = {
 export type GetResult<Model> = { data?: Model[]; total?: number };
 
 export type GetQuery<FV, Model> = (params: GetParams<FV>) => PromiseLike<GetResult<Model>>;
-export type UpdateQuery<Model, Id> = (params: { id: Id; data: Partial<Model> }) => PromiseLike<unknown>;
+/**
+ * Save the changed fields of one row. The row as stored, when it is sent back, replaces the one on
+ * the page: what the server computes from the change (a total, a date, a related field) shows
+ * without another fetch. Nothing sent back, the row keeps what was sent.
+ */
+export type UpdateQuery<Model, Id> = (params: { id: Id; data: Partial<Model> }) => PromiseLike<Model | void>;
 export type DeleteQuery<Id> = (ids: Id[]) => PromiseLike<unknown>;
 
 /** How a row is told apart: one of its keys, or a pair of functions. */
@@ -175,7 +180,7 @@ export type DataHandlerOptions<F extends readonly Filter[], Model, Id> = {
 
 	/** Fetch one page. A plain async function or a SvelteKit remote function. */
 	get?: GetQuery<FilterValues<F>, Model>;
-	/** Save the changed fields of one row. */
+	/** Save the changed fields of one row; the row as stored, when it is returned, replaces the one on the page. */
 	update?: UpdateQuery<Model, Id>;
 	/** Delete rows. */
 	delete?: DeleteQuery<Id>;
@@ -783,13 +788,16 @@ export class DataHandlerState<const F extends readonly Filter[] = Filter[], Mode
 			try {
 				const data = $state.snapshot(r.updated) as Partial<Model>;
 				const key = this.identifier.from(r.id);
-				if (this.options.update) await this.options.update({ id: key, data });
+				let stored: Model | void = undefined;
+				if (this.options.update) stored = await this.options.update({ id: key, data });
 				else
 					await this.#fetch(`${this.options.path}/${encodeURIComponent(r.id)}`, {
 						method: 'PATCH',
 						headers: { 'content-type': 'application/json' },
 						body: JSON.stringify(data)
 					});
+				// The row as the server stored it when it says so, else as it was sent
+				if (stored && typeof stored === 'object') r.value = stored;
 				r.init = r.value;
 				r.updated = {};
 				done.push(r.id);

@@ -116,8 +116,16 @@
 		box-shadow: var(--dialog-shadow);
 	}
 
+	/* The form of the close button draws no box: no row of its own, no
+	   gap pushing the title down. */
+	.dialog-box > form:has(> .dialog-close) {
+		display: contents;
+	}
+
 	.dialog-title {
 		margin: 0;
+		/* Known, so the close button can sit on its line. */
+		line-height: 1.25;
 		/* Room for the close button, which sits over the corner. */
 		padding-inline-end: var(--dialog-close-size);
 		font-size: var(--dialog-title-size);
@@ -140,7 +148,8 @@
 
 	.dialog-close {
 		position: absolute;
-		inset-block-start: calc(var(--dialog-p) / 2);
+		/* On the line of the title: centred on its first line. */
+		inset-block-start: calc(var(--dialog-p) + (var(--dialog-title-size) * 1.25 - var(--dialog-close-size)) / 2);
 		inset-inline-end: calc(var(--dialog-p) / 2);
 		display: inline-grid;
 		place-items: center;

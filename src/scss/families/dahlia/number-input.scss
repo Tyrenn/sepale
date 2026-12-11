@@ -122,4 +122,13 @@
 	}
 
 	@include m.size-variants('number-input');
+
+	/* As .input : the tinted field, edged in the accent on focus. */
+	.number-input {
+		--number-input-bg: var(--color-surface-2);
+	}
+	.number-input:focus-within {
+		--number-input-border: var(--color-primary);
+		--number-input-focus: 0 0 0 1px var(--color-primary);
+	}
 }

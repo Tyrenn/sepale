@@ -122,4 +122,34 @@
 	}
 
 	@include m.size-variants('number-input');
+
+	/* ── peony signature: the soft well, as on .input ──
+	   The same tinted well with no edge, deepened on hover, lifted and
+	   lit from below on focus : a number field must not read as another
+	   kind of field next to a text one. */
+	.number-input {
+		--peony-accent: var(--color-primary);
+		--number-input-bg: var(--color-surface-2);
+		--number-input-border: transparent;
+		--number-input-btn-hover: color-mix(in oklab, var(--color-on-surface) 6%, #0000);
+		transition: background-color 0.2s ease, box-shadow 0.25s ease;
+	}
+	.number-input:not(:focus-within):hover {
+		--number-input-bg: var(--color-surface-3);
+	}
+	.number-input:focus-within {
+		--number-input-bg: var(--color-surface-1);
+		--number-input-focus:
+			0 0 0 1px color-mix(in oklab, var(--peony-accent) 18%, #0000),
+			0 calc(0.9em * var(--peony-shadow, 1)) calc(1.4em * var(--peony-shadow, 1)) calc(-0.8em * var(--peony-shadow, 1)) color-mix(in oklab, var(--peony-accent) 75%, #0000),
+			0 calc(0.35em * var(--peony-shadow, 1)) calc(0.6em * var(--peony-shadow, 1)) calc(-0.35em * var(--peony-shadow, 1)) color-mix(in oklab, var(--peony-accent) 45%, #0000);
+		background-image: linear-gradient(90deg, color-mix(in oklab, var(--peony-accent) 35%, #fff), var(--peony-accent));
+		background-repeat: no-repeat;
+		background-position: bottom center;
+		background-size: calc(100% - 2 * var(--radius-field, 0.5em)) calc(0.14em * var(--scale));
+	}
+	.number-input:has(> .number-input-field:disabled) {
+		--number-input-bg: var(--color-surface-2);
+		color: color-mix(in oklch, var(--color-on-surface) 40%, #0000);
+	}
 }

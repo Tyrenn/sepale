@@ -3198,8 +3198,15 @@ input[type=color].ui-swatch::-moz-color-swatch {
   box-shadow: var(--ui-dialog-shadow);
 }
 
+
+.ui-dialog-box > form:has(> .ui-dialog-close) {
+  display: contents;
+}
+
 .ui-dialog-title {
   margin: 0;
+  
+  line-height: 1.25;
   
   padding-inline-end: var(--ui-dialog-close-size);
   font-size: var(--ui-dialog-title-size);
@@ -3221,7 +3228,8 @@ input[type=color].ui-swatch::-moz-color-swatch {
 
 .ui-dialog-close {
   position: absolute;
-  inset-block-start: calc(var(--ui-dialog-p) / 2);
+  
+  inset-block-start: calc(var(--ui-dialog-p) + (var(--ui-dialog-title-size) * 1.25 - var(--ui-dialog-close-size)) / 2);
   inset-inline-end: calc(var(--ui-dialog-p) / 2);
   display: inline-grid;
   place-items: center;
@@ -11257,6 +11265,36 @@ label:has(:checked),
 
 .ui-number-input-xl {
   --ui-fontsize: var(--ui-xl, var(--ui-default-xl));
+}
+
+
+.ui-number-input {
+  --ui-peony-accent: var(--ui-color-primary);
+  --ui-number-input-bg: var(--ui-color-surface-2);
+  --ui-number-input-border: transparent;
+  --ui-number-input-btn-hover: color-mix(in oklab, var(--ui-color-on-surface) 6%, #0000);
+  transition: background-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.ui-number-input:not(:focus-within):hover {
+  --ui-number-input-bg: var(--ui-color-surface-3);
+}
+
+.ui-number-input:focus-within {
+  --ui-number-input-bg: var(--ui-color-surface-1);
+  --ui-number-input-focus:
+  	0 0 0 1px color-mix(in oklab, var(--ui-peony-accent) 18%, #0000),
+  	0 calc(0.9em * var(--ui-peony-shadow, 1)) calc(1.4em * var(--ui-peony-shadow, 1)) calc(-0.8em * var(--ui-peony-shadow, 1)) color-mix(in oklab, var(--ui-peony-accent) 75%, #0000),
+  	0 calc(0.35em * var(--ui-peony-shadow, 1)) calc(0.6em * var(--ui-peony-shadow, 1)) calc(-0.35em * var(--ui-peony-shadow, 1)) color-mix(in oklab, var(--ui-peony-accent) 45%, #0000);
+  background-image: linear-gradient(90deg, color-mix(in oklab, var(--ui-peony-accent) 35%, #fff), var(--ui-peony-accent));
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: calc(100% - 2 * var(--ui-radius-field, 0.5em)) calc(0.14em * var(--ui-scale));
+}
+
+.ui-number-input:has(> .ui-number-input-field:disabled) {
+  --ui-number-input-bg: var(--ui-color-surface-2);
+  color: color-mix(in oklch, var(--ui-color-on-surface) 40%, rgba(0, 0, 0, 0));
 }
 
 .ui-empty-state {

@@ -20,8 +20,8 @@
 				},
 				{
 					name: 'update',
-					type: '({ id, data }) => PromiseLike<unknown>',
-					description: 'Save one row: `data` holds only the fields that changed. Without it (and without `path`) the rows cannot be saved.'
+					type: '({ id, data }) => PromiseLike<Model | void>',
+					description: 'Save one row: `data` holds only the fields that changed. Return the row as stored and it replaces the one on the page — what the server computes from the change shows without another fetch; return nothing and the row keeps what was sent. Without it (and without `path`) the rows cannot be saved.'
 				},
 				{
 					name: 'delete',
