@@ -33,7 +33,9 @@
 	   waves), so it is written by hand below, and offered whether or not the
 	   family ships .btn-ripple. It leaves Button for an
 	   attachment later. */
-	export const PARTS = ['ripple', 'ripple-wave', 'disabled'] as const;
+	/* `loading` is a part as well: its prop carries behaviour (busy, no
+	   second press, the indicator), the class only lets a family dress it. */
+	export const PARTS = ['ripple', 'ripple-wave', 'disabled', 'loading'] as const;
 </script>
 
 <script lang="ts">
@@ -41,6 +43,7 @@
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 	import { applyAxes, cx, type AxisProps } from '../variants.js';
 	import { settled } from '../motion.js';
+	import Loading from './Loading.svelte';
 
 	// `size` is ours — the HTML attribute of the same name is a character
 	// count our CSS overrides anyway. Any axis whose name collides with an
@@ -50,6 +53,15 @@
 			Omit<HTMLButtonAttributes & HTMLAnchorAttributes, 'size' | 'color' | 'onpointerdown'> {
 		/** Expanding wave from the pointer on press. */
 		ripple?: boolean;
+		/** Work under way after the press: a spinner, the button busy and out
+		    of reach until it is done (no second press). */
+		loading?: boolean;
+		/** Where the spinner goes: before the label or after it. It takes the
+		    place of the icon on that side, if there is one, so the button
+		    keeps its width. */
+		loadingAt?: 'start' | 'end';
+		/** The size of the spinner (Loading's), to match the icon it replaces. */
+		loadingSize?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 		/** Renders an <a> instead of a <button>. */
 		href?: string;
 		class?: string;
@@ -65,6 +77,9 @@
 	// nothing down here has to know.
 	let {
 		ripple = false,
+		loading = false,
+		loadingAt = 'start',
+		loadingSize = 'xs',
 		disabled = false,
 		href,
 		onpointerdown,
@@ -80,9 +95,10 @@
 			PREFIX,
 			applied.classes,
 			ripple && `${PREFIX}-ripple`,
+			loading && `${PREFIX}-loading`,
 			// An <a> cannot be disabled, so the class carries what the attribute
 			// would have: it is the only way the two states cannot drift apart.
-			href && disabled && `${PREFIX}-disabled`,
+			href && (disabled || loading) && `${PREFIX}-disabled`,
 			klass
 		)
 	);
@@ -106,7 +122,13 @@
 </script>
 
 {#snippet body()}
+	{#if loading && loadingAt === 'start'}
+		<Loading variant="spinner" size={loadingSize} aria-hidden="true" />
+	{/if}
 	{@render children?.()}
+	{#if loading && loadingAt === 'end'}
+		<Loading variant="spinner" size={loadingSize} aria-hidden="true" />
+	{/if}
 	{#each waves as wave (wave.id)}
 		<span
 			class={`${PREFIX}-ripple-wave`}
@@ -119,15 +141,16 @@
 {#if href}
 	<a
 		{...applied.rest}
-		href={disabled ? undefined : href}
+		href={disabled || loading ? undefined : href}
 		class={classes}
-		aria-disabled={disabled ? 'true' : undefined}
+		aria-disabled={disabled || loading ? 'true' : undefined}
+		aria-busy={loading || undefined}
 		onpointerdown={press}
 	>
 		{@render body()}
 	</a>
 {:else}
-	<button {...applied.rest} class={classes} {disabled} onpointerdown={press}>
+	<button {...applied.rest} class={classes} disabled={disabled || loading} aria-busy={loading || undefined} onpointerdown={press}>
 		{@render body()}
 	</button>
 {/if}

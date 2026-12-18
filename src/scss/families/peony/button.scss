@@ -109,6 +109,13 @@
 		.btn[disabled] {
 		pointer-events: none;
 	}
+
+	/* Loading: the spinner takes the place of the icon beside it (before the
+	   label, or after it), so the button keeps its width */
+	.btn-loading > .loading + svg,
+	.btn-loading > svg:has(+ .loading) {
+		display: none;
+	}
 }
 
 @mixin look {
@@ -137,15 +144,16 @@
 		outline-width: 2px;
 		outline-style: solid;
 	}
-	.btn-disabled,
-		.btn:disabled,
-		.btn[disabled] {
+	/* Disabled, except while loading: busy, the button keeps its look */
+	.btn-disabled:not(.btn-loading),
+		.btn:disabled:not(.btn-loading),
+		.btn[disabled]:not(.btn-loading) {
 		--btn-border: #0000;
 		--btn-fg: color-mix(in oklch, var(--color-on-surface) 20%, #0000);
 	}
-	.btn-disabled:not(.btn-link, .btn-ghost),
-		.btn:disabled:not(.btn-link, .btn-ghost),
-		.btn[disabled]:not(.btn-link, .btn-ghost) {
+	.btn-disabled:not(.btn-link, .btn-ghost, .btn-loading),
+		.btn:disabled:not(.btn-link, .btn-ghost, .btn-loading),
+		.btn[disabled]:not(.btn-link, .btn-ghost, .btn-loading) {
 		background-color: color-mix(in oklch, var(--color-on-surface) 10%, #0000);
 		box-shadow: none;
 	}
@@ -348,7 +356,7 @@
 		--btn-shadow: var(--shadow-light, );
 		--light-depth: 0.6;
 		font-weight: 600;
-		transition: background-color 0.15s, box-shadow 0.2s, translate 0.2s;
+		transition: background-color 0.15s, box-shadow 0.2s, translate 0.2s, scale 0.12s cubic-bezier(0.33, 1, 0.68, 1);
 	}
 	@media (hover: hover) {
 		.btn:not(:disabled, [disabled], .btn-disabled, .btn-ghost, .btn-link):hover {
@@ -383,5 +391,15 @@
 	}
 	/* re-seat the coloured inks after the plain-button reset above */
 	@include m.seed-color-variants('btn', --btn-color, --btn-fg);
+
+	/* The press: the lifted object gives way a little, and its shadow
+	   settles — 0.98, the individual `scale`, so a transform set by the
+	   page keeps its own. */
+	@media (prefers-reduced-motion: no-preference) {
+		.btn:not(:disabled, [disabled], .btn-disabled, .btn-link):active {
+			scale: 0.98;
+			--light-depth: 0.3;
+		}
+	}
 
 }

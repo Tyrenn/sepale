@@ -111,6 +111,13 @@
 		.btn[disabled] {
 		pointer-events: none;
 	}
+
+	/* Loading: the spinner takes the place of the icon beside it (before the
+	   label, or after it), so the button keeps its width */
+	.btn-loading > .loading + svg,
+	.btn-loading > svg:has(+ .loading) {
+		display: none;
+	}
 }
 
 @mixin look {
@@ -139,15 +146,16 @@
 		outline-width: 2px;
 		outline-style: solid;
 	}
-	.btn-disabled,
-		.btn:disabled,
-		.btn[disabled] {
+	/* Disabled, except while loading: busy, the button keeps its look */
+	.btn-disabled:not(.btn-loading),
+		.btn:disabled:not(.btn-loading),
+		.btn[disabled]:not(.btn-loading) {
 		--btn-border: #0000;
 		--btn-fg: color-mix(in oklch, var(--color-on-surface) 20%, #0000);
 	}
-	.btn-disabled:not(.btn-link, .btn-ghost),
-		.btn:disabled:not(.btn-link, .btn-ghost),
-		.btn[disabled]:not(.btn-link, .btn-ghost) {
+	.btn-disabled:not(.btn-link, .btn-ghost, .btn-loading),
+		.btn:disabled:not(.btn-link, .btn-ghost, .btn-loading),
+		.btn[disabled]:not(.btn-link, .btn-ghost, .btn-loading) {
 		background-color: color-mix(in oklch, var(--color-on-surface) 10%, #0000);
 		box-shadow: none;
 	}

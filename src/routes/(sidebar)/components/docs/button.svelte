@@ -20,6 +20,7 @@
 			"btn-disabled": "For an <a>, which cannot carry the disabled attribute.",
 			"btn-ripple": "Arm the press wave; the wave itself is drawn by the component.",
 			"btn-ripple-wave": "One wave, positioned at the press point and removed once the family's motion on it has run (at once if it draws none).",
+			"btn-loading": "Work under way: set by the loading prop, which also renders the spinner, marks the button busy and disabled.",
 			"btn-block": "Full width of its container.",
 			"btn-wide": "Wider than its content, without filling the row."
 		},
@@ -36,6 +37,24 @@
 					type: "boolean",
 					default: "false",
 					description: "Expanding wave from the pointer on press."
+				},
+				{
+					name: "loading",
+					type: "boolean",
+					default: "false",
+					description: "Work under way after the press: a spinner, aria-busy, and no second press until it is done."
+				},
+				{
+					name: "loadingAt",
+					type: "'start' | 'end'",
+					default: "'start'",
+					description: "Where the spinner goes: before the label or after it. It takes the place of the icon on that side, if there is one, so the button keeps its width."
+				},
+				{
+					name: "loadingSize",
+					type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+					default: "'xs'",
+					description: "The size of the spinner, to match the icon it replaces."
 				},
 				{
 					name: "href",
@@ -144,6 +163,22 @@
 		<Button ripple color="primary">Primary</Button>
 		<Button ripple color="accent" size="lg">Large</Button>
 		<Button ripple variant="soft" color="secondary">Soft</Button>
+	</Section>
+
+	<Section
+		title="Loading"
+		subtitle="While the work the press started runs: a spinner, the button busy and out of reach. The spinner takes the place of the icon on its side (loadingAt), the button keeps its width."
+		svelte={`<Button loading color="primary">Publishing</Button>
+<Button loading variant="outline">Saving</Button>
+<Button loading loadingAt="end" color="primary">Sign in <ChevronRight /></Button>`}
+		html={`<button class="btn btn-primary btn-loading" disabled aria-busy="true">
+  <span class="loading loading-spinner loading-xs" aria-hidden="true"></span>
+  Publishing
+</button>`}
+	>
+		<Button loading color="primary">Publishing</Button>
+		<Button loading variant="outline">Saving</Button>
+		<Button loading loadingAt="end" color="primary">Sign in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></Button>
 	</Section>
 
 	<Section

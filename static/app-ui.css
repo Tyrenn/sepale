@@ -616,6 +616,12 @@
   pointer-events: none;
 }
 
+
+.ui-btn-loading > .ui-loading + svg,
+.ui-btn-loading > svg:has(+ .ui-loading) {
+  display: none;
+}
+
 .ui-calendar {
   position: relative;
   display: inline-block;
@@ -6598,16 +6604,17 @@ dialog.drawer[open] {
   outline-style: solid;
 }
 
-.ui-btn-disabled,
-.ui-btn:disabled,
-.ui-btn[disabled] {
+
+.ui-btn-disabled:not(.ui-btn-loading),
+.ui-btn:disabled:not(.ui-btn-loading),
+.ui-btn[disabled]:not(.ui-btn-loading) {
   --ui-btn-border: #0000;
   --ui-btn-fg: color-mix(in oklch, var(--ui-color-on-surface) 20%, #0000);
 }
 
-.ui-btn-disabled:not(.ui-btn-link, .ui-btn-ghost),
-.ui-btn:disabled:not(.ui-btn-link, .ui-btn-ghost),
-.ui-btn[disabled]:not(.ui-btn-link, .ui-btn-ghost) {
+.ui-btn-disabled:not(.ui-btn-link, .ui-btn-ghost, .ui-btn-loading),
+.ui-btn:disabled:not(.ui-btn-link, .ui-btn-ghost, .ui-btn-loading),
+.ui-btn[disabled]:not(.ui-btn-link, .ui-btn-ghost, .ui-btn-loading) {
   background-color: color-mix(in oklch, var(--ui-color-on-surface) 10%, rgba(0, 0, 0, 0));
   box-shadow: none;
 }
@@ -6853,7 +6860,7 @@ dialog.drawer[open] {
   --ui-btn-shadow: var(--ui-shadow-light, );
   --ui-light-depth: 0.6;
   font-weight: 600;
-  transition: background-color 0.15s, box-shadow 0.2s, translate 0.2s;
+  transition: background-color 0.15s, box-shadow 0.2s, translate 0.2s, scale 0.12s cubic-bezier(0.33, 1, 0.68, 1);
 }
 
 @media (hover: hover) {
@@ -6923,6 +6930,13 @@ dialog.drawer[open] {
   --ui-btn-fg: var(--ui-color-on-error);
 }
 
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-btn:not(:disabled, [disabled], .ui-btn-disabled, .ui-btn-link):active {
+    scale: 0.98;
+    --ui-light-depth: 0.3;
+  }
+}
 .ui-checkbox {
   --ui-size: calc(1em * var(--ui-scale)); 
   font-size: var(--ui-fontsize, var(--ui-base, var(--ui-default-base)));
